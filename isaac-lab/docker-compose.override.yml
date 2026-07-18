@@ -22,6 +22,16 @@ services:
     build:
       context: ./vscode
       network: host
+    volumes:
+      - /home/zhongzzy9/.local/share/code-server-isaac-lab:/isaac-sim/.local/share/code-server:rw
+      - /home/zhongzzy9/.claude:/isaac-sim/.claude:rw
+      - /home/zhongzzy9/.gitconfig-isaac-lab:/isaac-sim/.gitconfig:ro
+      - /home/zhongzzy9/.config/gh-isaac-lab:/isaac-sim/.config/gh:rw
+      - /home/zhongzzy9/.ssh:/isaac-sim/.ssh:ro
+      - /home/zhongzzy9/workspace/robotpkg:/workspace/robotpkg:rw
+      - /home/zhongzzy9/workspace/isaac-launchable/isaac-lab/isaaclab_logs:/workspace/isaaclab/logs
+      - /home/zhongzzy9/workspace/isaac-launchable/isaac-lab/isaaclab_source:/workspace/isaaclab/source:rw
+      - /home/zhongzzy9/workspace/isaac-launchable/isaac-lab/isaaclab_scripts:/workspace/isaaclab/scripts:rw
 
   nginx:
     # Here we set the port we want to use to access our content during development.

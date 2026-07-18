@@ -55,4 +55,4 @@ services:
       network: host
     network_mode: "host"
     environment:
-      - ENV=brev
+      - ENV=localhost

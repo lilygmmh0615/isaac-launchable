@@ -1,0 +1,12 @@
+# Large binary training artifacts -- not worth tracking in git (datasets/checkpoints
+# balloon repo history with every run; back these up separately if needed).
+isaaclab_logs/datasets/*.hdf5
+isaaclab_logs/robomimic/
+isaaclab_logs/rsl_rl/
+isaaclab_logs/*.png
+isaaclab_logs/videos/
+isaaclab_logs/source_backup/
+
+# Python bytecode caches
+**/__pycache__/
+**/*.pyc

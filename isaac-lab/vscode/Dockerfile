@@ -28,7 +28,12 @@ RUN apt update && \
 	unzip \
 	dnsutils \
 	iproute2 \
-	jq
+	jq && \
+	curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg && \
+	chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg && \
+	echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list && \
+	apt update && \
+	apt install -y gh
 
 ENV WORKSPACE_DIR=/workspace
 
@@ -49,6 +54,10 @@ RUN mkdir -p /home/isaac-sim/.local/share/ov
 
 # Fix permissions for ubuntu user
 RUN chown -R isaac-sim /workspace /home/isaac-sim/.cache/ov /home/isaac-sim/.local/share/ov /isaac-sim/kit/cache
+
+# Pre-create dirs that bind mounts will nest inside, so Docker doesn't recreate them as root
+RUN mkdir -p /isaac-sim/.config /isaac-sim/.local/share /isaac-sim/.ssh && \
+    chown -R isaac-sim:isaac-sim /isaac-sim/.config /isaac-sim/.local /isaac-sim/.ssh
 
 # Copy bashrc to get aliases
 RUN cp /root/.bashrc /isaac-sim/.root-bashrc
