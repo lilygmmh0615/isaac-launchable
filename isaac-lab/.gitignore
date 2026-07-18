@@ -1,9 +1,16 @@
 # Large binary training artifacts -- not worth tracking in git (datasets/checkpoints
-# balloon repo history with every run; back these up separately if needed).
-isaaclab_logs/datasets/*.hdf5
+# balloon repo history with every run; back these up separately if needed). Matched by
+# extension/pattern under isaaclab_logs so new runs are covered automatically, not just
+# the specific directories that happened to exist when this was written.
+isaaclab_logs/**/*.hdf5
+isaaclab_logs/**/*.pth
+isaaclab_logs/**/*.pt
+isaaclab_logs/**/*.mp4
+isaaclab_logs/**/*.png
+isaaclab_logs/**/*.jpg
+isaaclab_logs/**/events.out.tfevents.*
 isaaclab_logs/robomimic/
 isaaclab_logs/rsl_rl/
-isaaclab_logs/*.png
 isaaclab_logs/videos/
 isaaclab_logs/source_backup/
 
